@@ -1,0 +1,12 @@
+# Keeps links to the previous website working, and sets the "not found" page.
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+RedirectMatch 301 ^/(programs|impact|stories|gallery)(/.*)?$ /work.html
+RedirectMatch 301 ^/about/?$ /about.html
+RedirectMatch 301 ^/(get-involved|contact|donate)/?$ /join.html
+RedirectMatch 301 ^/(privacy|terms)/?$ /$1.html
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

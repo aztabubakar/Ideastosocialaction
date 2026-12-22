@@ -40,4 +40,5 @@ We have participated in shoreline cleanups to tackle plastic waste and protect f
 In collaboration with Sustainable Builders Initiative (SBI), we conducted climate change awareness sessions and established a Climate Change Club for primary and secondary school pupils. The program educated students and teachers on climate change causes, impacts, and mitigation measures, and included planting an economic tree within the school. Coordinators were nominated to sustain the Climate Change Club, promoting ongoing environmental education.
 
 - SDGs: 4, 13, 15
+- Note: SBI is the former name of iDEAS, according to the previous website.
 - Note: the SBI report is dated 21 November 2019, at Model Primary School, Nkpogu, Rivers State, with Basic 5 and 6 pupils.
