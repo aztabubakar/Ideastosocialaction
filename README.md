@@ -2,6 +2,8 @@
 
 - `site/` is the finished website. Upload everything inside it to `public_html` on Hostinger, including the hidden `.htaccess` file.
 - `build.mjs` holds the text of every page. After editing it, run `node build.mjs` to rewrite the pages in `site/`.
+- `blocks.mjs` holds the logo and icon shapes. `site/motion.js` starts their animations.
+- `brand/` has the logo files. The chosen logo is `3-blocks`; the other two are unused options.
 - `site/style.css` controls the look. Photos are in `site/images/`.
 - `content/` has the source notes on the organisation and its projects.
 - `reference/live-site/` is a copy of the previous website. Do not upload it.

@@ -1,6 +1,7 @@
 // Writes the pages in site/ from the content below. Run: node build.mjs
 // No packages to install. Edit the text here, not in site/*.html.
 import { writeFileSync } from 'node:fs';
+import { icon, logo, scene } from './blocks.mjs';
 
 const SITE = 'https://ideasglobal.org'; // the address the site is published at
 const EMAIL = 'hello@ideastosocialaction.org';
@@ -40,8 +41,11 @@ const projects = [
 
 const img = (p, sizes, eager) => `<img src="images/${p.img}-${p.sizes.at(-1)}.webp"${p.sizes[1] ? ` srcset="${p.sizes.map(s => `images/${p.img}-${s}.webp ${s}w`).join(', ')}" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${p.alt}"${eager ? '' : ' loading="lazy"'}>`;
 
+// A button or link whose dot turns into the logo's triangle on hover.
+const go = (cls, url, text) => `<a class="${cls}" href="${url}">${text}<i></i></a>`;
+
 const nav = here => pages.map(([u, t]) => `<a href="${u}"${u === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')
-  + `<a class="btn" href="${DONATE}">Donate</a>`;
+  + go('btn', DONATE, 'Donate');
 
 const page = (file, title, desc, body) => writeFileSync(new URL(`site/${file}`, import.meta.url), `<!DOCTYPE html>
 <html lang="en">
@@ -56,13 +60,15 @@ const page = (file, title, desc, body) => writeFileSync(new URL(`site/${file}`, 
 <meta property="og:image" content="${SITE}/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
-<a class="home" href="index.html"><img src="images/logo.png" width="513" height="156" alt="iDEAS home"></a>
+<a class="home" href="index.html">${logo(file === 'index.html' ? 'hello' : '', 'iDEAS home')}</a>
 <nav class="bar" aria-label="Main">${nav(file)}</nav>
 <details><summary><span>Menu</span></summary><nav aria-label="Menu">${nav(file)}</nav></details>
 </div></header>
@@ -71,12 +77,13 @@ ${body}
 </main>
 <footer><div class="wrap">
 <div class="foot">
-<div><img src="images/logo.png" width="513" height="156" alt="" loading="lazy"><p>Initiative for Development<br>Empowerment &amp; Social Action</p></div>
+<div><b>iDEAS</b>Initiative for Development<br>Empowerment &amp; Social Action</div>
 <div><b>Vancouver</b>777 Hornby Street, Suite 600<br>Vancouver, BC, Canada</div>
 <div><b>Abuja</b>Nigeria</div>
 <nav aria-label="Footer">${pages.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}<a href="${DONATE}">Donate</a></nav>
 </div>
 <div class="end"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+<div class="sign">${logo('')}</div>
 </div></footer>
 </body>
 </html>
@@ -85,7 +92,7 @@ ${body}
 const ask = `<section class="band ask"><div class="wrap">
 <h2>Be part of what comes next.</h2>
 <p class="lead">Give your time, your skills or your support.</p>
-<div class="acts"><a class="btn" href="${DONATE}">Donate</a><a class="more" href="join.html">Get involved</a></div>
+<div class="acts">${go('btn', DONATE, 'Donate')}${go('more', 'join.html', 'Get involved')}</div>
 </div></section>`;
 
 page('index.html', 'iDEAS | Sustainable solutions, lasting impact',
@@ -94,7 +101,7 @@ page('index.html', 'iDEAS | Sustainable solutions, lasting impact',
 <div class="wrap">
 <h1>Sustainable solutions. Lasting impact.</h1>
 <p class="lead">We work with communities on clean energy, climate action and education.</p>
-<div class="acts"><a class="btn" href="work.html">See our work</a><a class="more" href="join.html">Get involved</a></div>
+<div class="acts">${go('btn', 'work.html', 'See our work')}${go('more', 'join.html', 'Get involved')}</div>
 </div>
 <figure><img src="images/hero-1600.webp" srcset="images/hero-900.webp 900w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w" sizes="(min-width:1520px) 1480px, 100vw" width="2400" height="1296" fetchpriority="high" alt="Seven volunteers holding climate action signs behind a newly planted tree"></figure>
 </section>
@@ -104,16 +111,17 @@ page('index.html', 'iDEAS | Sustainable solutions, lasting impact',
 </div></section>
 <section><div class="wrap">
 <h2>Ideas, put to work.</h2>
+<div class="stage">${scene}<button class="btn" id="flip" type="button" hidden><span>Back to letters</span><i></i></button></div>
 <div class="tiles">
-${projects.map((p, i) => `<a class="tile${i ? '' : ' wide'}" href="work.html#${p.id}"><div><h3>${p.name}</h3><p>${p.short}</p></div>${img(p, i ? '(min-width:860px) 580px, 100vw' : '(min-width:860px) 690px, 100vw')}</a>`).join('\n')}
+${projects.map((p, i) => `<a class="tile${i ? '' : ' wide'}" href="work.html#${p.id}"><div>${icon(p.id)}<h3>${p.name}</h3><p>${p.short}</p></div>${img(p, i ? '(min-width:860px) 580px, 100vw' : '(min-width:860px) 690px, 100vw')}</a>`).join('\n')}
 </div>
 </div></section>
 <section class="band dark after"><div class="wrap">
 <h2>How we make change.</h2>
 <div class="three">
-<div><h3>Research</h3><p>We start with evidence, and with what a community tells us it needs.</p></div>
-<div><h3>Action</h3><p>We run practical projects, side by side with local people and partners.</p></div>
-<div><h3>Advocacy</h3><p>We speak up for climate action and for fair, sustainable policy.</p></div>
+<div>${icon('research')}<h3>Research</h3><p>We start with evidence, and with what a community tells us it needs.</p></div>
+<div>${icon('action')}<h3>Action</h3><p>We run practical projects, side by side with local people and partners.</p></div>
+<div>${icon('advocacy')}<h3>Advocacy</h3><p>We speak up for climate action and for fair, sustainable policy.</p></div>
 </div>
 </div></section>
 ${ask}`);
@@ -122,16 +130,16 @@ page('work.html', 'Our work | iDEAS', 'Clean cooking fuel, tree planting, solar 
 <section class="top"><div class="wrap"><h1>Small actions, real change.</h1>
 <p class="lead">Five projects, each tied to the UN Sustainable Development Goals.</p></div></section>
 <section><div class="wrap">
-${projects.map((p, i) => `<article class="job" id="${p.id}">${img(p, '(min-width:860px) 640px, 100vw', !i)}<div><p class="small">${p.year}</p><h2>${p.name}</h2><p>${p.text}</p><p class="goals">${p.goals}<br>UN Goals ${p.sdg}</p></div></article>`).join('\n')}
+${projects.map((p, i) => `<article class="job" id="${p.id}">${img(p, '(min-width:860px) 640px, 100vw', !i)}<div>${icon(p.id)}<p class="small">${p.year}</p><h2>${p.name}</h2><p>${p.text}</p><p class="goals">${p.goals}<br>UN Goals ${p.sdg}</p></div></article>`).join('\n')}
 </div></section>
 ${ask}`);
 
 const years = [
-  ['2019', 'We begin as Sustainable Builders Initiative, teaching climate change in a Rivers State school.'],
-  ['2020', 'We plant trees with volunteers and start making clean cooking briquettes.'],
-  ['2021', 'Solar reading lamps reach schoolchildren in rural communities.'],
-  ['2023', 'We take part in shoreline cleanups and align our programmes with the UN Goals.'],
-  ['2025', 'We become iDEAS, with a wider mission.'],
+  ['2019', 'schools', 'We begin as Sustainable Builders Initiative, teaching climate change in a Rivers State school.'],
+  ['2020', 'trees', 'We plant trees with volunteers and start making clean cooking briquettes.'],
+  ['2021', 'lamps', 'Solar reading lamps reach schoolchildren in rural communities.'],
+  ['2023', 'shoreline', 'We take part in shoreline cleanups and align our programmes with the UN Goals.'],
+  ['2025', 'ideas', 'We become iDEAS, with a wider mission.'],
 ];
 const people = [
   ['dominica', 'Dr. Dominica Una', 'Chairperson'],
@@ -148,7 +156,7 @@ page('about.html', 'About | iDEAS', 'iDEAS is a non-profit founded in 2019 to ad
 <div><h2>Vision</h2><p>A world where communities thrive, with access to education, clean energy, safe cities and inclusion.</p></div>
 </div></section>
 <section><div class="wrap"><h2>Our story so far.</h2>
-<ol class="years">${years.map(([y, t]) => `<li><b>${y}</b><span>${t}</span></li>`).join('')}</ol></div></section>
+<ol class="years">${years.map(([y, i, t]) => `<li><b>${y}</b><span>${t}</span>${icon(i)}</li>`).join('')}</ol></div></section>
 <section class="band"><div class="wrap"><h2>Who leads iDEAS.</h2>
 <div class="people">${people.map(([f, n, r]) => `<div><img src="images/${f}.webp" width="320" height="320" alt="" loading="lazy"><h3>${n}</h3><p>${r}</p></div>`).join('')}</div></div></section>`);
 
@@ -156,9 +164,9 @@ page('join.html', 'Get involved | iDEAS', 'Volunteer, partner with us or donate.
 <section class="top"><div class="wrap"><h1>Turn concern into action.</h1>
 <p class="lead">There is a place for you here, whether you have an hour, a skill or an organisation behind you.</p></div></section>
 <section class="light"><div class="wrap three" style="margin-top:0">
-<div><h3>Volunteer</h3><p>Help in the field, or from home with research, writing and design.</p><a class="more" href="${mail('Volunteering with iDEAS')}">Offer your time</a></div>
-<div><h3>Partner</h3><p>Businesses, universities and NGOs: let us build something together.</p><a class="more" href="${mail('Partnering with iDEAS')}">Start a conversation</a></div>
-<div><h3>Donate</h3><p>Fund the next project. Payments are handled by PayPal.</p><a class="more" href="${DONATE}">Give with PayPal</a></div>
+<div>${icon('volunteer')}<h3>Volunteer</h3><p>Help in the field, or from home with research, writing and design.</p>${go('more', mail('Volunteering with iDEAS'), 'Offer your time')}</div>
+<div>${icon('partner')}<h3>Partner</h3><p>Businesses, universities and NGOs: let us build something together.</p>${go('more', mail('Partnering with iDEAS'), 'Start a conversation')}</div>
+<div>${icon('donate')}<h3>Donate</h3><p>Fund the next project. Payments are handled by PayPal.</p>${go('more', DONATE, 'Give with PayPal')}</div>
 </div></section>
 <section class="band" id="contact"><div class="wrap">
 <h2>Say hello.</h2>
@@ -186,4 +194,4 @@ page('terms.html', 'Terms | iDEAS', 'Terms for using the iDEAS website.', legal(
   ['Changes and law', '<p>We may update these terms at any time. They are governed by the laws of Canada.</p>'],
 ]));
 
-page('404.html', 'Page not found | iDEAS', 'This page could not be found.', `<section class="top"><div class="wrap"><h1>This page has moved on.</h1><p class="lead">The link may be old, or the address mistyped.</p><div class="acts" style="justify-content:start"><a class="btn" href="index.html">Go to the home page</a></div></div></section>`);
+page('404.html', 'Page not found | iDEAS', 'This page could not be found.', `<section class="top"><div class="wrap">${logo('fallen')}<h1>This page has moved on.</h1><p class="lead">The link may be old, or the address mistyped.</p><div class="acts" style="justify-content:start">${go('btn', 'index.html', 'Go to the home page')}</div></div></section>`);

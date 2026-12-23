@@ -11,15 +11,17 @@
 <meta property="og:image" content="https://ideasglobal.org/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
-<a class="home" href="index.html"><img src="images/logo.png" width="513" height="156" alt="iDEAS home"></a>
-<nav class="bar" aria-label="Main"><a href="work.html">Our work</a><a href="about.html">About</a><a href="join.html">Get involved</a><a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate</a></nav>
-<details><summary><span>Menu</span></summary><nav aria-label="Menu"><a href="work.html">Our work</a><a href="about.html">About</a><a href="join.html">Get involved</a><a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate</a></nav></details>
+<a class="home" href="index.html"><svg class="logo hello" viewBox="0 0 357.5 100" role="img" aria-label="iDEAS home"><path class="l-s" style="--i:4" d="M352 0h-27a31 31 0 0 0 0 62h1a7 7 0 0 1 0 14h-30v24h30a31 31 0 0 0 0 -62h-1a7 7 0 0 1 0 -14h27Z"/><circle class="dot l-dot" style="--i:0" cx="12" cy="12" r="12"/><path class="l-i" style="--i:0" d="M1 32H23V100H1Z"/><path class="l-d" style="--i:1" d="M39 0h22a50 50 0 0 1 0 100h-22Z"/><path class="l-e1" style="--i:2" d="M126 0h56v24h-56Z"/><path class="l-e2" style="--i:2" d="M126 38h56v24h-56Z"/><path class="l-e3" style="--i:2" d="M126 76h56v24h-56Z"/><path class="l-a" style="--i:3" d="M239 0L287 100H191Z"/></svg></a>
+<nav class="bar" aria-label="Main"><a href="work.html">Our work</a><a href="about.html">About</a><a href="join.html">Get involved</a><a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate<i></i></a></nav>
+<details><summary><span>Menu</span></summary><nav aria-label="Menu"><a href="work.html">Our work</a><a href="about.html">About</a><a href="join.html">Get involved</a><a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate<i></i></a></nav></details>
 </div></header>
 <main id="main">
 
@@ -27,7 +29,7 @@
 <div class="wrap">
 <h1>Sustainable solutions. Lasting impact.</h1>
 <p class="lead">We work with communities on clean energy, climate action and education.</p>
-<div class="acts"><a class="btn" href="work.html">See our work</a><a class="more" href="join.html">Get involved</a></div>
+<div class="acts"><a class="btn" href="work.html">See our work<i></i></a><a class="more" href="join.html">Get involved<i></i></a></div>
 </div>
 <figure><img src="images/hero-1600.webp" srcset="images/hero-900.webp 900w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w" sizes="(min-width:1520px) 1480px, 100vw" width="2400" height="1296" fetchpriority="high" alt="Seven volunteers holding climate action signs behind a newly planted tree"></figure>
 </section>
@@ -37,36 +39,38 @@
 </div></section>
 <section><div class="wrap">
 <h2>Ideas, put to work.</h2>
+<div class="stage"><svg class="scene" id="scene" viewBox="0 0 1000 460" role="img" aria-label="The letters of the iDEAS logo rearranged as a landscape: a hill, a tree, a wave, the sun and a field"><g transform="translate(107 120) scale(2.2)"><path class="l-s" style="--i:4" d="M352 0h-27a31 31 0 0 0 0 62h1a7 7 0 0 1 0 14h-30v24h30a31 31 0 0 0 0 -62h-1a7 7 0 0 1 0 -14h27Z"/><circle class="dot l-dot" style="--i:0" cx="12" cy="12" r="12"/><path class="l-i" style="--i:0" d="M1 32H23V100H1Z"/><path class="l-d" style="--i:1" d="M39 0h22a50 50 0 0 1 0 100h-22Z"/><path class="l-e1" style="--i:2" d="M126 0h56v24h-56Z"/><path class="l-e2" style="--i:2" d="M126 38h56v24h-56Z"/><path class="l-e3" style="--i:2" d="M126 76h56v24h-56Z"/><path class="l-a" style="--i:3" d="M239 0L287 100H191Z"/></g></svg><button class="btn" id="flip" type="button" hidden><span>Back to letters</span><i></i></button></div>
 <div class="tiles">
-<a class="tile wide" href="work.html#briquettes"><div><h3>Cleaner fuel for cooking</h3><p>Briquettes made from biomass, in place of firewood.</p></div><img src="images/briquettes-1600.webp" srcset="images/briquettes-800.webp 800w, images/briquettes-1600.webp 1600w" sizes="(min-width:860px) 690px, 100vw" width="1600" height="936" alt="Five team members in overalls and safety glasses holding biomass briquettes beside a hand press" loading="lazy"></a>
-<a class="tile" href="work.html#trees"><div><h3>MyTree&amp;I</h3><p>Plant a tree. Then look after it.</p></div><img src="images/trees-1600.webp" srcset="images/trees-800.webp 800w, images/trees-1600.webp 1600w" sizes="(min-width:860px) 580px, 100vw" width="1600" height="1234" alt="Three volunteers holding climate signs behind newly planted saplings" loading="lazy"></a>
-<a class="tile" href="work.html#lamps"><div><h3>One child, one solar lamp</h3><p>Safe light to study by after dark.</p></div><img src="images/lamp-672.webp" width="672" height="454" alt="Close-up of a solar reading lamp passing from one pair of hands to another" loading="lazy"></a>
-<a class="tile" href="work.html#shoreline"><div><h3>Shoreline cleanups</h3><p>Clearing waste before it reaches the sea.</p></div><img src="images/shoreline-600.webp" width="600" height="464" alt="A volunteer standing on a shoreline rock, arms wide, with a litter picker and bucket" loading="lazy"></a>
-<a class="tile" href="work.html#schools"><div><h3>Climate clubs in schools</h3><p>Where our story began.</p></div><img src="images/schools-648.webp" width="648" height="489" alt="A team member speaking into a microphone in front of a classroom blackboard" loading="lazy"></a>
+<a class="tile wide" href="work.html#briquettes"><div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="" style="--i:1" d="M12 40H84A36 36 0 0 1 12 40Z"/><path class="" style="--i:0" d="M18 82h16v10h-16ZM40 82h16v10h-16ZM62 82h16v10h-16Z"/><circle class="dot rise" style="--i:2" cx="48" cy="22" r="10"/></svg><h3>Cleaner fuel for cooking</h3><p>Briquettes made from biomass, in place of firewood.</p></div><img src="images/briquettes-1600.webp" srcset="images/briquettes-800.webp 800w, images/briquettes-1600.webp 1600w" sizes="(min-width:860px) 690px, 100vw" width="1600" height="936" alt="Five team members in overalls and safety glasses holding biomass briquettes beside a hand press" loading="lazy"></a>
+<a class="tile" href="work.html#trees"><div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="" style="--i:0" d="M40 68h16v24h-16Z"/><path class="sway" style="--i:1" d="M48 6L84 70H12Z"/><circle class="dot rise" style="--i:2" cx="80" cy="17" r="10"/></svg><h3>MyTree&amp;I</h3><p>Plant a tree. Then look after it.</p></div><img src="images/trees-1600.webp" srcset="images/trees-800.webp 800w, images/trees-1600.webp 1600w" sizes="(min-width:860px) 580px, 100vw" width="1600" height="1234" alt="Three volunteers holding climate signs behind newly planted saplings" loading="lazy"></a>
+<a class="tile" href="work.html#lamps"><div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="" style="--i:0" d="M43 4h10v20h-10Z"/><path class="" style="--i:1" d="M10 64A38 38 0 0 1 86 64Z"/><circle class="dot glow" style="--i:2" cx="48" cy="80" r="11"/></svg><h3>One child, one solar lamp</h3><p>Safe light to study by after dark.</p></div><img src="images/lamp-672.webp" width="672" height="454" alt="Close-up of a solar reading lamp passing from one pair of hands to another" loading="lazy"></a>
+<a class="tile" href="work.html#shoreline"><div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="wave" style="--i:0" fill="none" stroke="currentColor" stroke-width="10" d="M8 56a10 10 0 0 0 20 0a10 10 0 0 1 20 0a10 10 0 0 0 20 0a10 10 0 0 1 20 0"/><path class="wave" style="--i:1" fill="none" stroke="currentColor" stroke-width="10" d="M8 80a10 10 0 0 0 20 0a10 10 0 0 1 20 0a10 10 0 0 0 20 0a10 10 0 0 1 20 0"/><circle class="dot rise" style="--i:2" cx="66" cy="20" r="14"/></svg><h3>Shoreline cleanups</h3><p>Clearing waste before it reaches the sea.</p></div><img src="images/shoreline-600.webp" width="600" height="464" alt="A volunteer standing on a shoreline rock, arms wide, with a litter picker and bucket" loading="lazy"></a>
+<a class="tile" href="work.html#schools"><div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="" style="--i:0" d="M14 47h16v43h-16Z"/><path class="" style="--i:1" d="M40 47h16v43h-16Z"/><path class="" style="--i:2" d="M66 47h16v43h-16Z"/><path class="lift" style="--i:3" d="M48 6L90 41H6Z"/><circle class="dot lift" style="--i:3" cx="48" cy="28" r="6"/></svg><h3>Climate clubs in schools</h3><p>Where our story began.</p></div><img src="images/schools-648.webp" width="648" height="489" alt="A team member speaking into a microphone in front of a classroom blackboard" loading="lazy"></a>
 </div>
 </div></section>
 <section class="band dark after"><div class="wrap">
 <h2>How we make change.</h2>
 <div class="three">
-<div><h3>Research</h3><p>We start with evidence, and with what a community tells us it needs.</p></div>
-<div><h3>Action</h3><p>We run practical projects, side by side with local people and partners.</p></div>
-<div><h3>Advocacy</h3><p>We speak up for climate action and for fair, sustainable policy.</p></div>
+<div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="look" style="--i:0" d="M66 56L92 82L82 92L56 66Z"/><circle class="look" style="--i:1" cx="40" cy="40" r="30"/><circle class="dot look" style="--i:2" cx="40" cy="40" r="12"/></svg><h3>Research</h3><p>We start with evidence, and with what a community tells us it needs.</p></div>
+<div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="" style="--i:0" d="M10 66h22v24h-22Z"/><path class="" style="--i:1" d="M37 48h22v42h-22Z"/><path class="" style="--i:2" d="M64 30h22v60h-22Z"/><circle class="dot climb" style="--i:3" cx="75" cy="15" r="10"/></svg><h3>Action</h3><p>We run practical projects, side by side with local people and partners.</p></div>
+<div><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path class="" style="--i:0" d="M8 48L50 12V84Z"/><path class="call" style="--i:1" d="M58 20h20v12h-20Z"/><path class="dot call" style="--i:2" d="M58 42h32v12h-32Z"/><path class="call" style="--i:3" d="M58 64h20v12h-20Z"/></svg><h3>Advocacy</h3><p>We speak up for climate action and for fair, sustainable policy.</p></div>
 </div>
 </div></section>
 <section class="band ask"><div class="wrap">
 <h2>Be part of what comes next.</h2>
 <p class="lead">Give your time, your skills or your support.</p>
-<div class="acts"><a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate</a><a class="more" href="join.html">Get involved</a></div>
+<div class="acts"><a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate<i></i></a><a class="more" href="join.html">Get involved<i></i></a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
 <div class="foot">
-<div><img src="images/logo.png" width="513" height="156" alt="" loading="lazy"><p>Initiative for Development<br>Empowerment &amp; Social Action</p></div>
+<div><b>iDEAS</b>Initiative for Development<br>Empowerment &amp; Social Action</div>
 <div><b>Vancouver</b>777 Hornby Street, Suite 600<br>Vancouver, BC, Canada</div>
 <div><b>Abuja</b>Nigeria</div>
 <nav aria-label="Footer"><a href="work.html">Our work</a><a href="about.html">About</a><a href="join.html">Get involved</a><a href="https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W">Donate</a></nav>
 </div>
 <div class="end"><a href="mailto:hello@ideastosocialaction.org">hello@ideastosocialaction.org</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+<div class="sign"><svg class="logo " viewBox="0 0 357.5 100" aria-hidden="true"><path class="l-s" style="--i:4" d="M352 0h-27a31 31 0 0 0 0 62h1a7 7 0 0 1 0 14h-30v24h30a31 31 0 0 0 0 -62h-1a7 7 0 0 1 0 -14h27Z"/><circle class="dot l-dot" style="--i:0" cx="12" cy="12" r="12"/><path class="l-i" style="--i:0" d="M1 32H23V100H1Z"/><path class="l-d" style="--i:1" d="M39 0h22a50 50 0 0 1 0 100h-22Z"/><path class="l-e1" style="--i:2" d="M126 0h56v24h-56Z"/><path class="l-e2" style="--i:2" d="M126 38h56v24h-56Z"/><path class="l-e3" style="--i:2" d="M126 76h56v24h-56Z"/><path class="l-a" style="--i:3" d="M239 0L287 100H191Z"/></svg></div>
 </div></footer>
 </body>
 </html>
