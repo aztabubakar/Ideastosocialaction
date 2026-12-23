@@ -87,7 +87,7 @@ ${body}
 <div class="foot">
 <div><b>iDEAS</b>Initiative for Development<br>Empowerment &amp; Social Action</div>
 <div><b>Vancouver</b>777 Hornby Street, Suite 600<br>Vancouver, BC, Canada</div>
-<div><b>Abuja</b>Nigeria</div>
+<div><b>Abuja</b>Phase 1, Federal Housing<br>Lugbe, Abuja, Nigeria</div>
 <nav aria-label="Footer">${pages.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}<a href="${DONATE}">Donate</a></nav>
 </div>
 <div class="end"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
@@ -186,7 +186,7 @@ page('join.html', 'Get involved | iDEAS', 'Volunteer, partner with us or donate.
 <p style="margin-top:28px"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p>
 <div class="pair" style="margin-top:clamp(40px,6vw,72px)">
 <div><h3>Vancouver</h3><p>777 Hornby Street, Suite 600<br>Vancouver, BC, Canada<br><a href="tel:${PHONE.replace(/[^+\d]/g, '')}">${PHONE}</a></p></div>
-<div><h3>Abuja</h3><p>Nigeria</p></div>
+<div><h3>Abuja</h3><p>Phase 1, Federal Housing<br>Lugbe, Abuja, Nigeria</p></div>
 </div></div></section>`);
 
 const legal = (title, items) => `<section class="top"><div class="wrap"><div class="legal"><h1>${title}</h1>${items.map(([h, b]) => `<h2>${h}</h2>${b}`).join('\n')}</div></div></section>`;
