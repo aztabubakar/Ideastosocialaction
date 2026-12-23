@@ -8,6 +8,7 @@
 - `content/` has the source notes on the organisation and its projects.
 - `reference/live-site/` is a copy of the previous website. Do not upload it.
 
-Before launch, set `SITE` at the top of `build.mjs` to the final web address.
+The site is set up for https://ideastosocialaction.org (`SITE` at the top of `build.mjs`).
+To add to the home page timeline, add a line to `engagements` in `build.mjs`.
 
 Photos that show identifiable children are left out until permission is confirmed.

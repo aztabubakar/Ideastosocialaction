@@ -26,7 +26,7 @@ This community-driven initiative encouraged individuals to plant and nurture tre
 With partner organizations, we distributed solar reading lamps to school children in rural communities without electricity, giving them safe and reliable light for studying after dark. The project bridged the energy access gap while supporting quality education.
 
 - SDGs: 4, 7, 10
-- Note: photo file names are dated February 2021. Banners read "Women in Renewable Energy Association - Rivers State" and "Light Up Etche".
+- Note: the organisation confirmed 2021. Banners read "Women in Renewable Energy Association - Rivers State" and "Light Up Etche".
 
 ## 4. Shoreline Cleanup Initiative
 

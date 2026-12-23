@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { icon, logo, scene } from './blocks.mjs';
 
-const SITE = 'https://ideasglobal.org'; // the address the site is published at
+const SITE = 'https://ideastosocialaction.org'; // the address the site is published at
 const EMAIL = 'hello@ideastosocialaction.org';
 const PHONE = '+1 (778) 903 8825';
 const DONATE = 'https://www.paypal.com/donate/?hosted_button_id=KS36KUH2NLH8W';
@@ -37,6 +37,14 @@ const projects = [
     text: 'Project Green 101 brought climate lessons to a primary school in Rivers State, Nigeria. We planted a tree in the grounds, and two teachers took on a new climate change club.',
     goals: 'Quality education, climate action, life on land', sdg: '4, 13, 15',
     alt: 'A team member speaking into a microphone in front of a classroom blackboard' },
+];
+
+// Timeline on the home page. Add a line to add an entry: when, icon (see blocks.mjs), title, one sentence.
+const engagements = [
+  ['2021', 'lamps', 'Solar lamps for pupils', 'Reading lamps for children in rural Rivers State, Nigeria.'],
+  ['2021', 'briquettes', 'Clean cooking for women', 'Training in cleaner fuels and small enterprise.'],
+  ['2023', 'shoreline', 'Shoreline cleanup', 'Volunteers clear plastic waste, as we align our work with the UN Goals.'],
+  ['2025', 'ideas', 'A new name', 'Sustainable Builders Initiative becomes iDEAS, with a wider mission.'],
 ];
 
 const img = (p, sizes, eager) => `<img src="images/${p.img}-${p.sizes.at(-1)}.webp"${p.sizes[1] ? ` srcset="${p.sizes.map(s => `images/${p.img}-${s}.webp ${s}w`).join(', ')}" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${p.alt}"${eager ? '' : ' loading="lazy"'}>`;
@@ -116,7 +124,12 @@ page('index.html', 'iDEAS | Sustainable solutions, lasting impact',
 ${projects.map((p, i) => `<a class="tile${i ? '' : ' wide'}" href="work.html#${p.id}"><div>${icon(p.id)}<h3>${p.name}</h3><p>${p.short}</p></div>${img(p, i ? '(min-width:860px) 580px, 100vw' : '(min-width:860px) 690px, 100vw')}</a>`).join('\n')}
 </div>
 </div></section>
-<section class="band dark after"><div class="wrap">
+<section class="band"><div class="wrap">
+<h2>Our engagement since 2021.</h2>
+<ol class="path">${engagements.map(([y, i, h, t]) => `<li>${icon(i)}<b>${y}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>
+${go('more', 'about.html#story', 'See the full story')}
+</div></section>
+<section class="band dark"><div class="wrap">
 <h2>How we make change.</h2>
 <div class="three">
 <div>${icon('research')}<h3>Research</h3><p>We start with evidence, and with what a community tells us it needs.</p></div>
@@ -155,7 +168,7 @@ page('about.html', 'About | iDEAS', 'iDEAS is a non-profit founded in 2019 to ad
 <div><h2>Mission</h2><p>To drive sustainable development through research, community projects and advocacy, for a just and resilient future.</p></div>
 <div><h2>Vision</h2><p>A world where communities thrive, with access to education, clean energy, safe cities and inclusion.</p></div>
 </div></section>
-<section><div class="wrap"><h2>Our story so far.</h2>
+<section id="story"><div class="wrap"><h2>Our story so far.</h2>
 <ol class="years">${years.map(([y, i, t]) => `<li><b>${y}</b><span>${t}</span>${icon(i)}</li>`).join('')}</ol></div></section>
 <section class="band"><div class="wrap"><h2>Who leads iDEAS.</h2>
 <div class="people">${people.map(([f, n, r]) => `<div><img src="images/${f}.webp" width="320" height="320" alt="" loading="lazy"><h3>${n}</h3><p>${r}</p></div>`).join('')}</div></div></section>`);
